@@ -131,7 +131,7 @@ export default function EventDetailPage() {
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg flex items-center gap-2 mb-4">
                   <Users className="h-5 w-5" />
-                  To ensure all participants who are registered join the event ({event.attendees.length})
+                  Who Will Join Us
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {event.attendees.map((attendee, index) => (
