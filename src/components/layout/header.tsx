@@ -13,7 +13,7 @@ export function Header() {
       <div className="container flex h-16 max-w-7xl items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-bold text-lg">
           <Logo />
-          <span className="font-headline hidden sm:inline-block">Connecthedot</span>
+          <span className="font-headline hidden sm:inline-block">The Dot</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">

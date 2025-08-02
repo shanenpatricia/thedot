@@ -45,7 +45,7 @@ export default function Home() {
             <span className="sr-only">Filters</span>
           </Button>
         </div>
-        <Button className="w-full md:w-auto bg-accent hover:bg-accent/90">
+        <Button className="w-full md:w-auto bg-accent hover:bg-accent/90 text-white">
           Find Events
         </Button>
       </div>

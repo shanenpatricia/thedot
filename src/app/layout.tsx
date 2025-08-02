@@ -4,7 +4,7 @@ import { Header } from '@/components/layout/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Connecthedot',
+  title: 'The Dot',
   description: 'Hyperlocal event discovery and creation.',
 };
 

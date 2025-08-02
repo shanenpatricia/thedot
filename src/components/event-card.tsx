@@ -27,7 +27,7 @@ export function EventCard({ event }: EventCardProps) {
           </div>
         </CardHeader>
         <CardContent className="p-4 flex-grow">
-          <Badge variant="secondary" className="mb-2">{event.category}</Badge>
+          <Badge variant="category" className="mb-2">{event.category}</Badge>
           <CardTitle className="text-xl font-headline mb-2 leading-tight">{event.title}</CardTitle>
           <div className="flex items-center text-sm text-muted-foreground mb-1">
             <Clock className="h-4 w-4 mr-2" />

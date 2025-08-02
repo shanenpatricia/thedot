@@ -34,7 +34,7 @@ export default function EventDetailPage() {
                 />
             </Card>
             <div className="mt-8">
-              <Badge variant="secondary" className="mb-2 text-sm">{event.category}</Badge>
+              <Badge variant="category" className="mb-2 text-sm">{event.category}</Badge>
               <h1 className="text-4xl font-extrabold font-headline tracking-tight text-primary">{event.title}</h1>
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground">
                 <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export default function EventDetailPage() {
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg flex items-center gap-2 mb-4">
                   <Users className="h-5 w-5" />
-                  Committed ({event.attendees.length})
+                  Committed Attendance ({event.attendees.length})
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {event.attendees.map((attendee, index) => (
