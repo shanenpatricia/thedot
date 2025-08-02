@@ -20,7 +20,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { toast } from '@/hooks/use-toast';
 
 
@@ -29,6 +29,16 @@ export default function EventDetailPage() {
   const event = mockEvents.find(e => e.id === params.id);
   const [isReserved, setIsReserved] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [formattedDate, setFormattedDate] = useState('');
+  const [formattedTime, setFormattedTime] = useState('');
+
+  useEffect(() => {
+    if (event) {
+      const eventDate = new Date(event.date);
+      setFormattedDate(eventDate.toLocaleDateString('en-US', { dateStyle: 'full' }));
+      setFormattedTime(eventDate.toLocaleTimeString('en-US', { timeStyle: 'short' }));
+    }
+  }, [event]);
 
 
   if (!event) {
@@ -68,11 +78,11 @@ export default function EventDetailPage() {
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <Calendar className="h-5 w-5" />
-                  <span>{new Date(event.date).toLocaleDateString('en-US', { dateStyle: 'full' })}</span>
+                  <span>{formattedDate || 'Loading date...'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="h-5 w-5" />
-                  <span>{new Date(event.date).toLocaleTimeString('en-US', { timeStyle: 'short' })}</span>
+                  <span>{formattedTime || 'Loading time...'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <MapPin className="h-5 w-5" />
