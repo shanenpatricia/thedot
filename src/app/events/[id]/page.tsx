@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { mockEvents } from '@/lib/data';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -10,11 +10,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Clock, MapPin, Users, Calendar } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 
-type PageProps = {
-  params: { id: string };
-};
-
-export default function EventDetailPage({ params }: PageProps) {
+export default function EventDetailPage() {
+  const params = useParams();
   const event = mockEvents.find(e => e.id === params.id);
 
   if (!event) {
