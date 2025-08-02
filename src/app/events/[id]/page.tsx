@@ -7,15 +7,44 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Clock, MapPin, Users, Calendar } from 'lucide-react';
+import { Clock, MapPin, Users, Calendar, HelpCircle, CheckCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { useState } from 'react';
+import { toast } from '@/hooks/use-toast';
+
 
 export default function EventDetailPage() {
   const params = useParams();
   const event = mockEvents.find(e => e.id === params.id);
+  const [isReserved, setIsReserved] = useState(false);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+
 
   if (!event) {
     notFound();
+  }
+  
+  const handleReservation = () => {
+    // In a real app, this would involve a payment gateway.
+    // For this prototype, we'll simulate a successful payment.
+    setShowConfirmation(false);
+    setIsReserved(true);
+    toast({
+        title: "Reservation Confirmed!",
+        description: "Your spot is saved. Your deposit will be refunded upon check-in.",
+        action: <CheckCircle className="text-green-500" />,
+    });
   }
 
   return (
@@ -64,9 +93,37 @@ export default function EventDetailPage() {
           <div className="lg:col-span-1 space-y-6">
             <Card className="shadow-lg">
               <CardContent className="p-6">
-                <Button size="lg" className="w-full text-lg bg-accent hover:bg-accent/90">
-                  I'm Going!
-                </Button>
+                 <AlertDialog open={showConfirmation} onOpenChange={setShowConfirmation}>
+                  <AlertDialogTrigger asChild>
+                    <Button size="lg" className="w-full text-lg bg-accent hover:bg-accent/90" disabled={isReserved}>
+                      {isReserved ? 'Reservation Confirmed' : "I'm Going!"}
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Confirm Your Attendance</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        To secure your spot, a refundable commitment deposit of 
+                        <span className="font-bold text-primary"> Rp 25.000 </span> 
+                        is required. This will be fully refunded to you upon check-in at the event.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <div className="flex flex-col items-center justify-center py-4">
+                        <p className="text-sm text-muted-foreground mb-2">Scan QRIS to pay</p>
+                        <Image src="https://placehold.co/200x200.png" alt="QRIS Code" width={200} height={200} data-ai-hint="QR code" />
+                    </div>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleReservation}>
+                        I've Paid
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+                <div className="flex items-start gap-2 text-xs text-muted-foreground mt-3">
+                    <HelpCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                    <p>A fully refundable deposit is required to prevent no-shows and ensure a great experience for everyone.</p>
+                </div>
               </CardContent>
             </Card>
 
@@ -74,7 +131,7 @@ export default function EventDetailPage() {
               <CardContent className="p-6">
                 <h3 className="font-semibold text-lg flex items-center gap-2 mb-4">
                   <Users className="h-5 w-5" />
-                  Committed Attendance ({event.attendees.length})
+                  To ensure all participants who are registered join the event ({event.attendees.length})
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {event.attendees.map((attendee, index) => (
